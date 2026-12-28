@@ -1,4 +1,4 @@
-"""Berry Buddy: 24 playback frames per clip; time-weighted key poses."""
+"""Super Kaoruko: 24 playback frames per clip; time-weighted key poses."""
 from pathlib import Path
 from engine import Clip
 

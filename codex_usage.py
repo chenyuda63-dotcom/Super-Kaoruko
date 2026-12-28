@@ -89,7 +89,7 @@ def fetch(timeout=18, executable=None):
             return msg.get("result",{})
         raise TimeoutError("Codex 读取超时")
     try:
-        send({"id":1,"method":"initialize","params":{"clientInfo":{"name":"berry_buddy_desktop","title":"Berry Buddy desktop companion","version":"1.0.0"}}})
+        send({"id":1,"method":"initialize","params":{"clientInfo":{"name":"diandian_desktop","title":"Diandian desktop companion","version":"1.0.0"}}})
         receive(1)
         send({"method":"initialized"})
         send({"id":2,"method":"account/rateLimits/read","params":{}})

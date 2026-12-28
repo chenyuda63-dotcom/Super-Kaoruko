@@ -12,6 +12,6 @@ except Exception:
         pass
     if sys.platform=="win32":
         import ctypes
-        ctypes.windll.user32.MessageBoxW(None,"莓莓桌宠未能启动。请双击 python launch.py 查看具体错误。","莓莓桌宠 · 启动失败",0x10)
+        ctypes.windll.user32.MessageBoxW(None,"超级薰子未能启动。请双击 troubleshoot.bat 查看具体错误。","超级薰子 · 启动失败",0x10)
     else:raise
     raise SystemExit(1)

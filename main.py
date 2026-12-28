@@ -153,7 +153,7 @@ class BerryTally(QWidget):
 class QuotaWindow(QDialog):
     fetched=Signal(object,object)
     def __init__(self,pet,path):
-        super().__init__(pet); self.setWindowTitle("莓莓桌宠 · 蛋糕能量"); self.path=path;self.pet=pet
+        super().__init__(pet); self.setWindowTitle("超级薰子 · 蛋糕能量"); self.path=path;self.pet=pet
         self.setWindowFlags(self.windowFlags()|Qt.WindowStaysOnTopHint)
         self.setStyleSheet("""
           QDialog {background:#fff9f5;color:#694957;}
@@ -324,7 +324,7 @@ quota_titles=[
 class Pet(QWidget):
     def __init__(self,clips):
         super().__init__(); self.clips=clips; self.engine=Engine(clips,now());self.pixmaps=OrderedDict();self.pixmap_limit=72;self.frame_path=None
-        self.setWindowTitle("莓莓桌宠");self.setWindowFlags(Qt.FramelessWindowHint|Qt.WindowStaysOnTopHint|Qt.Tool)
+        self.setWindowTitle("超级薰子");self.setWindowFlags(Qt.FramelessWindowHint|Qt.WindowStaysOnTopHint|Qt.Tool)
         self.setAttribute(Qt.WA_TranslucentBackground);self.setAttribute(Qt.WA_ShowWithoutActivating)
         self.setFixedSize(220,238);self.setCursor(Qt.OpenHandCursor)
         self.setToolTip("\u53cc\u51fb\uff1a\u86cb\u7cd5\u989d\u5ea6 / Shift+\u53f3\u952e\uff08\u6216\u4e2d\u952e\uff09\uff1a\u8bbe\u7f6e / \u5de6\u952e\u6478\u5934\u3001\u53f3\u952e\u6572\u5934")
@@ -341,9 +341,9 @@ class Pet(QWidget):
         if self.settings_enabled:self.restore_settings()
         self.tray=None
         if QSystemTrayIcon.isSystemTrayAvailable():
-            self.tray=QSystemTrayIcon(QIcon(str(ASSETS/"berry-buddy.ico")),self)
-            self.tray.setToolTip("\u8393\u8393 | \u5de6\u952e\u989d\u5ea6\uff0c\u53f3\u952e\u8bbe\u7f6e")
-            self.tray.setToolTip("莓莓桌宠 · 中键或 Shift + 右键打开菜单")
+            self.tray=QSystemTrayIcon(QIcon(str(ASSETS/"super-kaoruko-purple.ico")),self)
+            self.tray.setToolTip("\u70b9\u70b9 | \u5de6\u952e\u989d\u5ea6\uff0c\u53f3\u952e\u8bbe\u7f6e")
+            self.tray.setToolTip("超级薰子 · 中键或 Shift + 右键打开菜单")
             self.tray_menu=self.build_menu();self.tray_menu.aboutToShow.connect(self.rebuild_tray_menu);self.tray.setContextMenu(self.tray_menu);self.tray.show()
             self.tray.activated.connect(lambda reason:self.show_quota() if reason==QSystemTrayIcon.Trigger else None)
         self.timer=QTimer(self);self.timer.timeout.connect(self.update_animation);self.timer.start(40)
@@ -619,7 +619,7 @@ class Pet(QWidget):
             a.triggered.connect(lambda checked=False,f=factor:self.set_speed(f))
         menu.addAction("蛋糕额度看板").triggered.connect(self.show_quota)
         menu.addAction("回到右下角").triggered.connect(self.home)
-        menu.addAction("退出莓莓桌宠").triggered.connect(QApplication.instance().quit)
+        menu.addAction("退出超级薰子").triggered.connect(QApplication.instance().quit)
         return menu
     def resize_pet(self,w):
         self.step=None
@@ -639,12 +639,7 @@ class Pet(QWidget):
         self.quota_window.render();self.quota_window.show();self.quota_window.raise_();self.quota_window.activateWindow()
 
 def main():
-    if "--smoke-test" in sys.argv:
-        # Smoke tests use test storage and never launch the real Codex CLI.
-        QStandardPaths.setTestModeEnabled(True)
-        import codex_usage
-        codex_usage.load_binding=lambda path: {"executable":None,"auto_refresh":False}
-    app=QApplication(sys.argv);app.setApplicationName("BerryBuddyDesktop");app.setApplicationDisplayName("莓莓桌宠");app.setWindowIcon(QIcon(str(ASSETS/"berry-buddy.ico")))
+    app=QApplication(sys.argv);app.setApplicationName("DiandianDesktop");app.setApplicationDisplayName("超级薰子");app.setWindowIcon(QIcon(str(ASSETS/"super-kaoruko-purple.ico")))
     app.setQuitOnLastWindowClosed(False)
     testing="--smoke-test" in sys.argv
     if testing:QStandardPaths.setTestModeEnabled(True)
@@ -652,7 +647,7 @@ def main():
     if not testing:
         data_dir=Path(QStandardPaths.writableLocation(QStandardPaths.AppLocalDataLocation))
         data_dir.mkdir(parents=True,exist_ok=True)
-        ipc="BerryBuddy-"+hashlib.sha256(str(data_dir).encode("utf-8")).hexdigest()[:16]
+        ipc="SuperKaoruko-"+hashlib.sha256(str(data_dir).encode("utf-8")).hexdigest()[:16]
         lock=QLockFile(str(data_dir/"pet-instance.lock"));lock.setStaleLockTime(0)
         if not lock.tryLock(100):
             socket=QLocalSocket();socket.connectToServer(ipc)

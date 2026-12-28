@@ -1,0 +1,32 @@
+{
+  "primary_clips": 19,
+  "frames_per_clip": 24,
+  "total_animation_frames": 456,
+  "method": "24 playback slots per clip. Original illustrated key poses preserved; transition frames use only rigid sprite translation and screen-edge clipping, with no shape warping or crossfade.",
+  "duration_ms": {
+    "idle": 6090,
+    "idle-smile": 2050,
+    "wave": 1670,
+    "head-pat": 1830,
+    "head-rub": 2050,
+    "clap": 1520,
+    "cake": 3710,
+    "study": 4500,
+    "study-smile": 3250,
+    "thinking": 4070,
+    "waiting": 2910,
+    "nap": 7800,
+    "failed": 4620,
+    "peek-left": 3260,
+    "peek-right": 3260,
+    "peek-bottom": 2430,
+    "peek-top": 2365,
+    "step-left": 1320,
+    "step-right": 1320,
+    "cake-snack": 3710,
+    "thinking-glance": 4070,
+    "waiting-glance": 2910
+  },
+  "unwarped_key_poses_verified": 218,
+  "shape_locked_transition_slots": 238
+}

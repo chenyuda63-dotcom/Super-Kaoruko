@@ -10,12 +10,8 @@ from assets_manifest import load_clips
 from engine import Clip
 from interactions import Counts
 app=QApplication([])
-app.setApplicationName("BerryBuddyDesktop-Test");app.setQuitOnLastWindowClosed(False)
+app.setApplicationName("DiandianDesktop-Test");app.setQuitOnLastWindowClosed(False)
 QStandardPaths.setTestModeEnabled(True)
-# The GUI test never starts a local Codex CLI, even if previous test settings exist.
-import codex_usage
-codex_usage.load_binding=lambda path: {"executable":None,"auto_refresh":False}
-
 clips=load_clips(ASSETS)
 required={"idle","idle-smile","nap","study","study-smile","clap","thinking","head-pat","head-rub","cake","wave","waiting","failed","step-left","step-right","peek-left","peek-right","peek-bottom","peek-top"}
 assert required.issubset(clips),sorted(required-set(clips))
