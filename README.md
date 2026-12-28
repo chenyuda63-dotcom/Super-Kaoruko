@@ -4,6 +4,16 @@
 
 **v1.0.0 — Final authorized character edition**
 
+**超级薰子**（Super-Kaoruko）是一款非官方的 Windows Q 版桌宠，以《薰香花朵凛然绽放》（花薰凛然）中的和栗薰子（Kaoruko Waguri）为角色，带有 Codex 额度监控、Token 用量、专注计时（番茄钟）和动画陪伴功能。
+
+An unofficial Kaoruko Waguri desktop pet for Windows, inspired by *The Fragrant Flower Blooms with Dignity* (Kaoru Hana wa Rin to Saku), with a Codex CLI usage monitor, focus timer, animated chibi desktop companion, and customizable sprites. Built in Python with PySide6 / Qt.
+
+[![Latest release](https://img.shields.io/github/v/release/chenyuda63-dotcom/Super-Kaoruko?color=dd91b2)](https://github.com/chenyuda63-dotcom/Super-Kaoruko/releases/latest)
+[![Stars](https://img.shields.io/github/stars/chenyuda63-dotcom/Super-Kaoruko?style=social)](https://github.com/chenyuda63-dotcom/Super-Kaoruko/stargazers)
+[![Windows](https://img.shields.io/badge/platform-Windows-7caccf)](https://github.com/chenyuda63-dotcom/Super-Kaoruko/releases/latest)
+[![Code license](https://img.shields.io/badge/code-MIT-9bc2a5)](LICENSE)
+
+
 [Download the Windows source release](https://github.com/chenyuda63-dotcom/Super-Kaoruko/releases/tag/v1.0.0) · [Original Berry Buddy example (v0.1.0)](https://github.com/chenyuda63-dotcom/Super-Kaoruko/releases/tag/v0.1.0)
 
 ![Latest Super-Kaoruko desktop pet; all usage data in the illustration is simulated](docs/kaoruko-demo.png)
